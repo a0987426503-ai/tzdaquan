@@ -1,4 +1,4 @@
-name: Build, Deploy and Submit IndexNow
+name: Build, Verify and Submit IndexNow
 
 on:
   push:
@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   build-and-submit:
@@ -33,15 +31,8 @@ jobs:
       - name: Verify build and IndexNow key placement
         run: npm run verify
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
       - name: Submit sitemap URLs to IndexNow API
         if: success()
-        run: node scripts/submit-indexnow-sitemap.mjs
+        run: |
+          sleep 30
+          node scripts/submit-indexnow-sitemap.mjs
