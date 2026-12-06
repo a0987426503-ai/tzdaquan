@@ -78,7 +78,7 @@ faqs:
 
 ### 3.1 账号注册与支付凭证的四层隔离法
 
-在前往 <a href="https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0" target="_blank" rel="nofollow sponsored noopener">环球梯官方注册入口</a> 开户前，强烈建议先落实以下四条账号安全规范：
+在前往 <a href="/go/huanqiuti" target="_blank" rel="nofollow noopener noreferrer">环球梯官方注册入口</a> 开户前，强烈建议先落实以下四条账号安全规范：
 
 1. **邮箱完全隔离**：不要使用绑定了国内银行卡、微信、支付宝或公司核心业务的主邮箱注册。推荐使用支持自定义别名（Alias）的独立邮箱，或者专门用于技术工具服务的二级邮箱，做到“一平台一邮箱地址”。
 2. **高强度随机密码**：切忌复用常用 8 位密码或社交平台密码。借助 Bitwarden、1Password 或 KeePass 生成 16 位以上随机字符密码，杜绝其他外部网站撞库波及您的节点账户与剩余流量。
@@ -140,7 +140,7 @@ proxy-groups:
 
 在选购环节，很多用户容易忽略优惠券输入时机或误解折扣适用边界。以下是在环球梯下单时的标准核验流程：
 
-1. 通过官方安全链接进入注册页（站内已集中核对维护：<a href="https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0" target="_blank" rel="nofollow sponsored noopener">前往环球梯注册页</a>）。
+1. 通过官方安全链接进入注册页（站内已集中核对维护：<a href="/go/huanqiuti" target="_blank" rel="nofollow noopener noreferrer">前往环球梯注册页</a>）。
 2. 完成独立邮箱注册并登录后，先浏览商品列表，不要急着点击付款。
 3. 先选定首月试测套餐（推荐轻享 ¥19.00 或畅享 ¥29.00），进入结算确认页。
 4. 在优惠码框内输入 **`HQ66`**（注意区分大小写，可用下方按钮一键复制：<PineslateCouponBadge code="HQ66" />），点击验证按钮，观察右侧实付金额是否发生真实扣减。

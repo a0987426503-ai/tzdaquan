@@ -101,7 +101,7 @@ const activeProviders = computed(() =>
             <tr>
               <td><strong>注册入口</strong></td>
               <td v-for="ap in activeProviders" :key="'cta-' + ap.slug">
-                <a :href="ap.affiliateUrl" target="_blank" rel="nofollow sponsored noopener" class="pineslate-btn pineslate-btn-sm">
+                <a :href="ap.affiliateUrl" target="_blank" rel="nofollow noopener noreferrer" class="pineslate-btn pineslate-btn-sm">
                   {{ ap.ctaText }}
                 </a>
               </td>

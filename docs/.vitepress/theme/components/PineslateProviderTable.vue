@@ -134,7 +134,7 @@ function toggleCompare(slug: string) {
                 <a
                   :href="item.affiliateUrl"
                   target="_blank"
-                  rel="nofollow sponsored noopener"
+                  rel="nofollow noopener noreferrer"
                   class="pineslate-btn pineslate-btn-sm"
                 >
                   {{ item.ctaText }}

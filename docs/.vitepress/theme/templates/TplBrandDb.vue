@@ -33,7 +33,7 @@ const provider = computed(() => {
           <a
             :href="provider.affiliateUrl"
             target="_blank"
-            rel="nofollow sponsored noopener"
+            rel="nofollow noopener noreferrer"
             class="pineslate-btn"
           >
             {{ provider.ctaText }}

@@ -121,7 +121,7 @@ function getProvider(slug: string) {
               <a
                 :href="getProvider(plan.providerSlug)?.affiliateUrl || '#'"
                 target="_blank"
-                rel="nofollow sponsored noopener"
+                rel="nofollow noopener noreferrer"
                 class="pineslate-btn pineslate-btn-sm"
               >
                 前往 {{ plan.providerName }} 注册 / 选购

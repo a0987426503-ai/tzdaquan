@@ -81,7 +81,7 @@ const showProvidersMatrix = computed(() => frontmatter.value.hubPrefix === '/pro
           <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--pineslate-muted);">{{ p.planDigest }}</p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <a :href="p.detailUrl" class="pineslate-btn pineslate-btn-sm pineslate-btn-secondary">档案详情</a>
-            <a :href="p.affiliateUrl" target="_blank" rel="nofollow sponsored noopener" class="pineslate-btn pineslate-btn-sm">{{ p.ctaText }}</a>
+            <a :href="p.affiliateUrl" target="_blank" rel="nofollow noopener noreferrer" class="pineslate-btn pineslate-btn-sm">{{ p.ctaText }}</a>
           </div>
         </div>
       </div>

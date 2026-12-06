@@ -119,6 +119,7 @@ ${rssItems
   // 3. robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /go/
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `

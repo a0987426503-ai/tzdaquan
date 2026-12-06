@@ -92,7 +92,7 @@ function getProviderMeta(slug: string) {
                 <a
                   :href="getProviderMeta(plan.providerSlug)?.affiliateUrl || '#'"
                   target="_blank"
-                  rel="nofollow sponsored noopener"
+                  rel="nofollow noopener noreferrer"
                   class="pineslate-btn pineslate-btn-sm"
                 >
                   前往 {{ plan.providerName }} 注册 / 选购
@@ -116,7 +116,7 @@ function getProviderMeta(slug: string) {
             <PineslateCouponBadge :code="op.couponCode" :fallback-label="op.couponLabel" />
           </div>
           <p style="margin: 0 0 10px; font-size: 0.84rem; color: var(--pineslate-muted);">{{ op.planDigest }}</p>
-          <a :href="op.affiliateUrl" target="_blank" rel="nofollow sponsored noopener" class="pineslate-btn pineslate-btn-sm">
+          <a :href="op.affiliateUrl" target="_blank" rel="nofollow noopener noreferrer" class="pineslate-btn pineslate-btn-sm">
             {{ op.ctaText }}
           </a>
         </div>

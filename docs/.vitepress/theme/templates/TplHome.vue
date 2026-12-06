@@ -227,7 +227,7 @@ const previewPlans = ALL_PLANS.slice(0, 10)
             <a
               :href="primaryProvider.affiliateUrl"
               target="_blank"
-              rel="nofollow sponsored noopener"
+              rel="nofollow noopener noreferrer"
               class="pineslate-btn"
             >
               {{ primaryProvider.ctaText }}

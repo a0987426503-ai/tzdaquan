@@ -23,7 +23,25 @@ const FORBIDDEN_PATTERNS = [
   '苍松观测刊'
 ]
 
-const REQUIRED_AFFILIATES = [
+const REQUIRED_GO_PATHS = [
+  '/go/huanqiuti',
+  '/go/dalaoyun',
+  '/go/yunjiexian',
+  '/go/shenxing',
+  '/go/liulianyun',
+  '/go/shandianshu',
+  '/go/kexinyun',
+  '/go/sujie',
+  '/go/kuailikuaili',
+  '/go/bianyuanjiedian',
+  '/go/yuntu',
+  '/go/kunpeng',
+  '/go/shunyun',
+  '/go/jilianyun',
+  '/go/guangnianti'
+]
+
+const REQUIRED_REDIRECT_TARGETS = [
   'https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0',
   'https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa',
   'https://pp01.yunjiexianaff.com/#/?code=6Y9vSMcc',
@@ -101,21 +119,21 @@ async function main() {
       errors.push(`[${f.rel}] 页脚或页面缺失 @swbl1100 联系方式`)
     }
 
-    $('a[href*="aff.com"], a[href*="ytjcok.org"], a[href*="kunpengjiasu.com"], a[href*="jichang.best"], a[href*="gntvipaff.cc"], a[href*="speedworldaff.cc"]').each((_, el) => {
+    $('a[href^="/go/"]').each((_, el) => {
       const rel = $(el).attr('rel') || ''
       const target = $(el).attr('target') || ''
-      if (!rel.includes('nofollow') || !rel.includes('sponsored') || !rel.includes('noopener') || target !== '_blank') {
-        errors.push(`[${f.rel}] 商业外链缺少标准 target/rel 属性: ${$(el).attr('href')} (rel=${rel})`)
+      if (!rel.includes('nofollow') || !rel.includes('noopener') || !rel.includes('noreferrer') || target !== '_blank') {
+        errors.push(`[${f.rel}] 站内跳转外链缺少标准 target/rel 属性: ${$(el).attr('href')} (rel=${rel})`)
       }
     })
   }
 
-  // 5. Check homepage has all 15 exact affiliate URLs, real stats, SVG, double-header nav & static readability
+  // 5. Check homepage has all 15 /go/* redirect paths, real stats, SVG, double-header nav & static readability
   const homeHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8')
   const $home = cheerio.load(homeHtml)
-  for (const url of REQUIRED_AFFILIATES) {
-    if (!homeHtml.includes(url)) {
-      errors.push(`[index.html] 缺失完整推广链接（或大小写/Hash被改写）: ${url}`)
+  for (const goPath of REQUIRED_GO_PATHS) {
+    if (!homeHtml.includes(goPath)) {
+      errors.push(`[index.html] 缺失站内中转路径: ${goPath}`)
     }
   }
   const navLabels = $home('.pineslate-nav-list > li > a, .pineslate-nav-list > li > button span:first-child')
@@ -145,6 +163,7 @@ async function main() {
     path.join(DIST_DIR, 'sitemap.xml'),
     path.join(DIST_DIR, 'feed.xml'),
     path.join(DIST_DIR, 'robots.txt'),
+    path.join(DIST_DIR, '_redirects'),
     path.join(DIST_DIR, '.htaccess'),
     path.join(DIST_DIR, 'e8a4c91f7b2d40e39a5f12c68d0b3e74.txt'),
     path.join(DIST_DIR, 'pagefind', 'pagefind.js'),
@@ -157,6 +176,29 @@ async function main() {
     } catch {
       errors.push(`缺少关键构建产物: ${p}`)
     }
+  }
+
+  // Verify _redirects format and rules
+  const redirectsRaw = await fs.readFile(path.join(DIST_DIR, '_redirects'), 'utf8')
+  const redirectLines = redirectsRaw.trimEnd().split(/\r?\n/)
+  for (const line of redirectLines) {
+    if (!line.startsWith('/')) {
+      errors.push(`[_redirects] 存在非 "/" 开头的规则行: ${line}`)
+    }
+  }
+  if (!redirectLines.includes('/index.html / 301')) {
+    errors.push('[_redirects] 缺少 /index.html / 301 规则')
+  }
+  for (const targetUrl of REQUIRED_REDIRECT_TARGETS) {
+    if (!redirectsRaw.includes(targetUrl)) {
+      errors.push(`[_redirects] 缺少目标推广跳转: ${targetUrl}`)
+    }
+  }
+
+  // Verify robots.txt has Disallow: /go/ and Sitemap
+  const robotsContent = await fs.readFile(path.join(DIST_DIR, 'robots.txt'), 'utf8')
+  if (!robotsContent.includes('Disallow: /go/') || !robotsContent.includes('Sitemap: https://tizidaquan.mom/sitemap.xml')) {
+    errors.push('[robots.txt] 缺少 Disallow: /go/ 或正确的 Sitemap 地址')
   }
 
   // Verify sitemap.xml uses new domain and no stale domain remains

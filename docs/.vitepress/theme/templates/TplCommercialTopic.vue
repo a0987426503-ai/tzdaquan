@@ -79,7 +79,7 @@ const matchedProviders = computed(() => {
           </p>
 
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-            <a :href="p.affiliateUrl" target="_blank" rel="nofollow sponsored noopener" class="pineslate-btn pineslate-btn-sm">
+            <a :href="p.affiliateUrl" target="_blank" rel="nofollow noopener noreferrer" class="pineslate-btn pineslate-btn-sm">
               {{ p.ctaText }}
             </a>
             <a :href="p.detailUrl" class="pineslate-btn pineslate-btn-sm pineslate-btn-secondary">档案明细</a>

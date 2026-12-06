@@ -28,7 +28,7 @@ const primary = PROVIDERS[0]
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; min-width: 220px;">
-          <a :href="primary.affiliateUrl" target="_blank" rel="nofollow sponsored noopener" class="pineslate-btn">
+          <a :href="primary.affiliateUrl" target="_blank" rel="nofollow noopener noreferrer" class="pineslate-btn">
             {{ primary.ctaText }}
           </a>
           <a :href="primary.detailUrl" class="pineslate-btn pineslate-btn-secondary">
